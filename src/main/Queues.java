@@ -2,7 +2,6 @@ package main;
 
 public class Queues {
     private final TransitionQueue[] queues; // Array of semaphores (one per transition)
-    private final int[] waitingCounts; // Array to count how many threads are waiting in each queue
     private final int maxTransitions;
 
     /**
@@ -18,12 +17,10 @@ public class Queues {
      */
     public Queues(int transitions) {
         this.queues = new TransitionQueue[transitions];
-        waitingCounts = new int[transitions];
         maxTransitions = transitions;
 
         for (int i = 0; i < transitions; i++) {
             queues[i] = new TransitionQueue();
-            waitingCounts[i] = 0;
         }
     }
 
@@ -38,9 +35,7 @@ public class Queues {
      */
     public void acquire(int transition) {
         if (isValid(transition)) {
-            waitingCounts[transition]++;
             queues[transition].acquire();
-            waitingCounts[transition]--;
         }
     }
 
@@ -51,13 +46,10 @@ public class Queues {
      * @return El array booleano de transición con hilos esperando.
      */
     public boolean[] getWaitingThreadsVector() {
-        boolean[] auxWaitingVector = new boolean[waitingCounts.length];
+        boolean[] auxWaitingVector = new boolean[maxTransitions];
 
-        for (int i = 0; i < waitingCounts.length; i++) {
-            if (waitingCounts[i] > 0)
-                auxWaitingVector[i] = true;
-            else
-                auxWaitingVector[i] = false;
+        for (int i = 0; i < maxTransitions; i++) {
+            auxWaitingVector[i] = queues[i].hasWaitingThreads();
         }
 
         return auxWaitingVector;
