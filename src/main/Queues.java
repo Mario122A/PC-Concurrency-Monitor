@@ -1,7 +1,7 @@
 package main;
 
 public class Queues {
-    private final TransitionQueue[] queues; // Array of semaphores (one per transition)
+    private final TransitionSemaphore[] queues; // Array of semaphores (one per transition)
     private final int maxTransitions;
 
     /**
@@ -16,11 +16,11 @@ public class Queues {
      * @param transitions Cantidad de transiciones de la red de Petri.
      */
     public Queues(int transitions) {
-        this.queues = new TransitionQueue[transitions];
+        this.queues = new TransitionSemaphore[transitions];
         maxTransitions = transitions;
 
         for (int i = 0; i < transitions; i++) {
-            queues[i] = new TransitionQueue();
+            queues[i] = new TransitionSemaphore();
         }
     }
 

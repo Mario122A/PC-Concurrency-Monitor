@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Semaphore;
 
-public class TransitionQueue {
+public class TransitionSemaphore {
     private final Semaphore fairSemaphore;
     private final List<String> waitingThreadsList;
 
@@ -17,7 +17,7 @@ public class TransitionQueue {
      * semáforo.
      * </p>
      */
-    public TransitionQueue() {
+    public TransitionSemaphore() {
         this.fairSemaphore = new Semaphore(0, true); // true = FIFO guarantee
         this.waitingThreadsList = new ArrayList<>();
     }

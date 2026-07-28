@@ -8,13 +8,13 @@ public class GestorDeMonitor implements MonitorInterface {
 
     private final SingletonMutex mutex;
     private final PetriNet petriNet;
-    private final Queues queues;
+    private final Queues queue;
     private final PolicyInterface policy;
 
     private int invariantCount = 0;
     private int invariantInitCount = 0;
     private final int TRANSITION_IN = 0;
-    private final int TRANSITION_TO_IDLE = 11;
+    private final int TRANSITION_OUT = 11;
     private long startTime = 0;
 
     private int MAX_SHOOTS_AMOUNT = 50;
@@ -40,7 +40,7 @@ public class GestorDeMonitor implements MonitorInterface {
     public GestorDeMonitor(PetriNet petriNet, PolicyInterface policy) {
         this.mutex = SingletonMutex.getMutex();
         this.petriNet = petriNet;
-        this.queues = new Queues(petriNet.getNumTransitions());
+        this.queue = new Queues(petriNet.getNumTransitions());
         this.policy = policy;
     }
 
@@ -84,7 +84,7 @@ public class GestorDeMonitor implements MonitorInterface {
                         invariantInitCount++;
                     }
 
-                    if (transition == TRANSITION_TO_IDLE) {
+                    if (transition == TRANSITION_OUT) {
                         invariantCount++;
                         // Logger.Log("¡Invariante completado! Total: " + invariantCount);
 
@@ -94,10 +94,10 @@ public class GestorDeMonitor implements MonitorInterface {
                             long totalTimeMs = endTime - startTime;
                             double totalTimeSeconds = totalTimeMs / 1000.0; // Lo pasamos a segundos
 
-                            // Logger.Log("========================================");
-                            // Logger.Log("¡Se alcanzaron los 50 invariantes!");
-                            // Logger.Log("Tiempo total de ejecución: " + totalTimeSeconds + " segundos.");
-                            // Logger.Log("========================================");
+                            Logger.Log("========================================");
+                            Logger.Log("¡Se alcanzaron los 50 invariantes!");
+                            Logger.Log("Tiempo total de ejecución: " + totalTimeSeconds + " segundos.");
+                            Logger.Log("========================================");
 
                             Logger.close();
                             // Forzamos el cierre del programa una vez mostrado el tiempo
@@ -109,20 +109,20 @@ public class GestorDeMonitor implements MonitorInterface {
                     // "Nueva marca: " + Arrays.toString(petriNet.getActualMarking()));
 
                     boolean[] vs = petriNet.getEnabledTransitionsVector();
-                    boolean[] vc = queues.getWaitingThreadsVector();
+                    boolean[] vc = queue.getWaitingThreadsVector();
                     boolean[] m = andOperation(vs, vc);
 
                     if (!isZero(m)) {
                         int next = policy.decide(m);
                         if (next != -1)
-                            queues.release(next);
+                            queue.release(next);
                     }
 
                     return true;
                 } else if (shootResult == 0) {
                     // 0 = FALTAN TOKENS (Ir a cola de espera)
                     mutex.release();
-                    queues.acquire(transition);
+                    queue.acquire(transition);
                     mutex.acquire();
                     k = true;
                 } else {
