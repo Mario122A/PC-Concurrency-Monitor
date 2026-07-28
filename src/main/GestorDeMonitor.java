@@ -8,7 +8,7 @@ public class GestorDeMonitor implements MonitorInterface {
 
     private final SingletonMutex mutex;
     private final PetriNet petriNet;
-    private final Queues queue;
+    private final QueuesArray queue;
     private final PolicyInterface policy;
 
     private int invariantCount = 0;
@@ -40,7 +40,7 @@ public class GestorDeMonitor implements MonitorInterface {
     public GestorDeMonitor(PetriNet petriNet, PolicyInterface policy) {
         this.mutex = SingletonMutex.getMutex();
         this.petriNet = petriNet;
-        this.queue = new Queues(petriNet.getNumTransitions());
+        this.queue = new QueuesArray(petriNet.getNumTransitions());
         this.policy = policy;
     }
 
