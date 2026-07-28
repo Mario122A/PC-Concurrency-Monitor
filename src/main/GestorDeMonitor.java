@@ -8,7 +8,7 @@ public class GestorDeMonitor implements MonitorInterface {
 
     private final SingletonMutex mutex;
     private final PetriNet petriNet;
-    private final QueuesArray queue;
+    private final QueuesArray queueArray;
     private final PolicyInterface policy;
 
     private int invariantCount = 0;
@@ -40,7 +40,7 @@ public class GestorDeMonitor implements MonitorInterface {
     public GestorDeMonitor(PetriNet petriNet, PolicyInterface policy) {
         this.mutex = SingletonMutex.getMutex();
         this.petriNet = petriNet;
-        this.queue = new QueuesArray(petriNet.getNumTransitions());
+        this.queueArray = new QueuesArray(petriNet.getNumTransitions());
         this.policy = policy;
     }
 
@@ -109,20 +109,20 @@ public class GestorDeMonitor implements MonitorInterface {
                     // "Nueva marca: " + Arrays.toString(petriNet.getActualMarking()));
 
                     boolean[] vs = petriNet.getEnabledTransitionsVector();
-                    boolean[] vc = queue.getWaitingThreadsVector();
+                    boolean[] vc = queueArray.getWaitingThreadsVector();
                     boolean[] m = andOperation(vs, vc);
 
                     if (!isZero(m)) {
                         int next = policy.decide(m);
                         if (next != -1)
-                            queue.release(next);
+                            queueArray.release(next);
                     }
 
                     return true;
                 } else if (shootResult == 0) {
                     // 0 = FALTAN TOKENS (Ir a cola de espera)
                     mutex.release();
-                    queue.acquire(transition);
+                    queueArray.acquire(transition);
                     mutex.acquire();
                     k = true;
                 } else {
