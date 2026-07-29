@@ -118,19 +118,17 @@ public class GestorDeMonitor implements MonitorInterface {
                             queueArray.release(next);
                     }
 
-                    return true;
+                    k = false;
                 } else if (shootResult == 0) {
                     // 0 = FALTAN TOKENS (Ir a cola de espera)
                     mutex.release();
                     queueArray.acquire(transition);
                     mutex.acquire();
-                    k = true;
                 } else {
                     // > 1 = FALTA TIEMPO (Dormir los milisegundos que indica shootResult)
                     mutex.release();
                     Thread.sleep(shootResult); // El hilo duerme sin bloquear el mutex
                     mutex.acquire();
-                    k = true; // Vuelve a intentar el ciclo
                 }
             }
         } catch (InterruptedException e) {
