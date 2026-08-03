@@ -34,14 +34,9 @@ public class Shooter implements Runnable {
      */
     @Override
     public void run() {
-        boolean isInterrupted = false;
-        while (!isInterrupted) {
-            try {
-                for (int transition : transitionSequence) {
-                    monitor.fireTransition(transition);
-                }
-            } catch (RuntimeException e) {
-                isInterrupted = true;
+        while (true) {
+            for (int transition : transitionSequence) {
+                monitor.fireTransition(transition);
             }
         }
     }

@@ -24,9 +24,9 @@ public interface PolicyInterface {
      */
     default void printDecision(String policyName, int choice) {
         if (choice != -1) {
-            System.out.println("[" + policyName + "] chose Transition T" + choice);
+            System.out.println("[" + policyName + "] chooses Transition T" + choice + " to fire.");
         } else {
-            System.out.println("[" + policyName + "] found no valid option.");
+            System.out.println("[" + policyName + "] chooses no transition to fire.");
         }
     }
 }

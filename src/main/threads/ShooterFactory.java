@@ -24,7 +24,7 @@ public class ShooterFactory {
         for (Segment segment : segmentsArray) {
             for (int i = 0; i < segment.getThreadNumber(); i++) {
                 shooters.add(new Thread(new Shooter(monitor, segment.getTransitionSequence()),
-                        "Thread-" + segment.getName() + i));
+                        "Thread-" + segment.getName() + "-" + i));
             }
         }
         return shooters;
