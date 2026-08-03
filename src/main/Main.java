@@ -51,7 +51,7 @@ public class Main {
                         0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0
         };
 
-        public static void main(String[] args) throws InterruptedException {
+        public static void main(String[] args) {
                 String selectPolicy;
 
                 try (Scanner scanner = new Scanner(System.in)) {
