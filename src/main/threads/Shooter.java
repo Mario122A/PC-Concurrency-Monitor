@@ -7,7 +7,7 @@ import main.GestorDeMonitor;
  * de Petri
  * mediante el monitor de concurrencia.
  */
-public class Shooter extends Thread {
+public class Shooter implements Runnable {
     private GestorDeMonitor monitor;
     private int[] transitionSequence;
 
