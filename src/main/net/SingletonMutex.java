@@ -22,7 +22,6 @@ public class SingletonMutex {
             nonFairBinarySemaphore.acquire();
         } catch (InterruptedException e) {
             e.printStackTrace();
-            Thread.currentThread().interrupt();
         }
     }
 
