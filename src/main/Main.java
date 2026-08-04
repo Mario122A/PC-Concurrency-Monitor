@@ -65,7 +65,6 @@ public class Main {
                 PetriNet petriNet = new PetriNet(INITIAL_MARKING, INCIDENCE_MATRIX, ALPHA, BETA);
                 GestorDeMonitor monitor = new GestorDeMonitor(petriNet, policy);
 
-                Initializer initializer = new Initializer(monitor, SEGMENTS);
-                initializer.start();
+                Initializer.start(monitor, SEGMENTS);
         }
 }
