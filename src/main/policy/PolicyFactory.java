@@ -21,7 +21,7 @@ public class PolicyFactory {
             case "RANDOM":
                 return new RandomPolicy();
             default:
-                System.out.println("Unknown policy " + type + ". Defaulting to Random.");
+                System.out.println("Unknown policy '" + type + "'. Defaulting to Random.");
                 return new RandomPolicy();
         }
     }

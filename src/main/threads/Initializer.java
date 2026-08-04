@@ -1,7 +1,7 @@
-package main;
+package main.threads;
 
+import main.GestorDeMonitor;
 import main.model.Segment;
-import main.threads.ShooterFactory;
 
 import java.util.List;
 

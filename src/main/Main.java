@@ -3,6 +3,7 @@ package main;
 import main.model.Segment;
 import main.net.PetriNet;
 import main.policy.PolicyInterface;
+import main.threads.Initializer;
 import main.policy.PolicyFactory;
 
 import java.util.Scanner;
