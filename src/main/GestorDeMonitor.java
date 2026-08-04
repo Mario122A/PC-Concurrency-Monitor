@@ -67,7 +67,6 @@ public class GestorDeMonitor implements MonitorInterface {
         try {
             mutex.acquire(); // mutual exclusion
         } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
             return false;
         }
 
@@ -138,7 +137,6 @@ public class GestorDeMonitor implements MonitorInterface {
                 }
             }
         } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
             return false;
         } finally {
             mutex.release();

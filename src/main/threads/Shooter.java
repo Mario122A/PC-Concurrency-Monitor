@@ -30,13 +30,17 @@ public class Shooter implements Runnable {
     /**
      * Mientras no sea interrumpido, intenta realizar el disparo de una determinada
      * transición mediante el monitor. Esto implica que cada disparo se realiza en
-     * exclusión mutua.
+     * exclusión mutua. Si el monitor retorna falso, significa que el hilo fue
+     * interrumpído y debe terminar.
      */
     @Override
     public void run() {
-        while (true) {
+        boolean interrupted = false;
+        while (!interrupted) {
             for (int transition : transitionSequence) {
-                monitor.fireTransition(transition);
+                if (!monitor.fireTransition(transition)) {
+                    interrupted = true;
+                }
             }
         }
     }
