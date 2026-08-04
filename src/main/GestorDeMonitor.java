@@ -1,12 +1,13 @@
 package main;
 
 import main.policy.PolicyInterface;
-import main.net.SingletonMutex;
 import main.net.PetriNet;
+
+import java.util.concurrent.Semaphore;
 
 public class GestorDeMonitor implements MonitorInterface {
 
-    private final SingletonMutex mutex;
+    private final Semaphore mutex;
     private final PetriNet petriNet;
     private final QueuesArray queueArray;
     private final PolicyInterface policy;
@@ -38,7 +39,7 @@ public class GestorDeMonitor implements MonitorInterface {
      *                 simultáneamente.
      */
     public GestorDeMonitor(PetriNet petriNet, PolicyInterface policy) {
-        this.mutex = SingletonMutex.getMutex();
+        this.mutex = new Semaphore(1);
         this.petriNet = petriNet;
         this.queueArray = new QueuesArray(petriNet.getNumTransitions());
         this.policy = policy;
@@ -63,7 +64,12 @@ public class GestorDeMonitor implements MonitorInterface {
      */
     @Override
     public boolean fireTransition(int transition) {
-        mutex.acquire(); // mutual exclusion
+        try {
+            mutex.acquire(); // mutual exclusion
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
 
         if (transition == TRANSITION_IN && invariantInitCount >= MAX_SHOOTS_AMOUNT) {
             mutex.release();
