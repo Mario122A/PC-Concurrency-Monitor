@@ -1,6 +1,8 @@
 package main.net;
 
 import main.model.EnabledVector;
+import main.tInvariant.SectionCounterInterface;
+import java.util.ArrayList;
 
 public class PetriNet {
     private final int[] actualMarking;
@@ -8,6 +10,7 @@ public class PetriNet {
     private final int numTransitions;
     private final int numPlaces;
     private final EnabledVector enabledVector;
+    private final ArrayList<SectionCounterInterface> sections;
 
     /**
      * Constructor de la clase Red de Petri
@@ -29,6 +32,8 @@ public class PetriNet {
         numTransitions = incidenceMatrix[0].length;
         numPlaces = incidenceMatrix.length;
 
+        sections = new ArrayList();
+
         this.enabledVector = new EnabledVector(numTransitions, alpha, beta);
         this.enabledVector.updateTimeStampAndStructure(getStructurallyEnabledTransitionsVector());
     }
@@ -39,9 +44,16 @@ public class PetriNet {
      * @return
      */
     public long shoot(int transition) {
+        if(){
+            return -1;
+        }
+
         long windowStatus = enabledVector.testWindow(transition);
 
         if (windowStatus == 1) {
+            
+            
+
             for (int i = 0; i < actualMarking.length; i++) {
                 actualMarking[i] += incidenceMatrix[i][transition];
             }

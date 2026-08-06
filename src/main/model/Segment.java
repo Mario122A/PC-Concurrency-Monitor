@@ -56,5 +56,4 @@ public class Segment {
     public int getThreadNumber() {
         return threadNumber;
     }
-
 }

@@ -12,13 +12,9 @@ public class GestorDeMonitor implements MonitorInterface {
     private final QueuesArray queueArray;
     private final PolicyInterface policy;
 
-    private int invariantCount = 0;
-    private int invariantInitCount = 0;
-    private final int TRANSITION_IN = 0;
-    private final int TRANSITION_OUT = 11;
     private long startTime = 0;
 
-    private int MAX_SHOOTS_AMOUNT = 50;
+    private int MAX_TRANSITION_INVARIANTS = 50;
 
     /**
      * Constructor de la clase Monitor.
@@ -70,11 +66,6 @@ public class GestorDeMonitor implements MonitorInterface {
             return false;
         }
 
-        if (transition == TRANSITION_IN && invariantInitCount >= MAX_SHOOTS_AMOUNT) {
-            mutex.release();
-            return false;
-        }
-
         if (startTime == 0)
             startTime = System.currentTimeMillis();
 
@@ -84,31 +75,10 @@ public class GestorDeMonitor implements MonitorInterface {
             while (k) {
                 long shootResult = petriNet.shoot(transition);
 
-                if (shootResult == 1) {
-                    if (transition == TRANSITION_IN) {
-                        invariantInitCount++;
-                    }
-
-                    if (transition == TRANSITION_OUT) {
-                        invariantCount++;
-                        // Logger.Log("¡Invariante completado! Total: " + invariantCount);
-
-                        if (invariantCount >= MAX_SHOOTS_AMOUNT) {
-                            Logger.Log("T" + transition + " disparado");
-                            long endTime = System.currentTimeMillis();
-                            long totalTimeMs = endTime - startTime;
-                            double totalTimeSeconds = totalTimeMs / 1000.0; // Lo pasamos a segundos
-
-                            Logger.Log("========================================");
-                            Logger.Log("¡Se alcanzaron los 50 invariantes!");
-                            Logger.Log("Tiempo total de ejecución: " + totalTimeSeconds + " segundos.");
-                            Logger.Log("========================================");
-
-                            Logger.close();
-                            // Forzamos el cierre del programa una vez mostrado el tiempo
-                            System.exit(0);
-                        }
-                    }
+                if (shootResult == -1) { // si llegó al máximo de disparos permitidos, termina
+                    mutex.release();
+                    return false;
+                } else if (shootResult == 1) { // si se disparó correctamente
                     // 1 = DISPARO EXITOSO
                     Logger.Log("T" + transition + " disparado");
                     // "Nueva marca: " + Arrays.toString(petriNet.getActualMarking()));

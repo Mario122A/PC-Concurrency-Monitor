@@ -1,6 +1,7 @@
 package main.threads;
 
 import main.GestorDeMonitor;
+import main.model.Segment;
 
 /**
  * Corresponde a los hilos encargados de realizar cada disparo dentro de la red
@@ -9,7 +10,7 @@ import main.GestorDeMonitor;
  */
 public class Shooter implements Runnable {
     private GestorDeMonitor monitor;
-    private int[] transitionSequence;
+    private Segment segment;
 
     /**
      * Constructor del Shooter.
@@ -19,12 +20,12 @@ public class Shooter implements Runnable {
      * de transiciones de la cual es responsable de realizar los disparos.
      * </p>
      * 
-     * @param monitor  Monitor de concurrencia de la red de Petri.
-     * @param sequence Array de la secuencia de transiciones.
+     * @param monitor Monitor de concurrencia de la red de Petri.
+     * @param segment Segmento al cual pertenece el shooter.
      */
-    public Shooter(GestorDeMonitor monitor, int[] sequence) {
+    public Shooter(GestorDeMonitor monitor, Segment segment) {
         this.monitor = monitor;
-        this.transitionSequence = sequence;
+        this.segment = segment;
     }
 
     /**
@@ -37,9 +38,10 @@ public class Shooter implements Runnable {
     public void run() {
         boolean interrupted = false;
         while (!interrupted) {
-            for (int transition : transitionSequence) {
+            for (int transition : segment.getTransitionSequence()) {
                 if (!monitor.fireTransition(transition)) {
                     interrupted = true;
+                    break;
                 }
             }
         }
