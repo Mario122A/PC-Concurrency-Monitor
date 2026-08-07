@@ -9,6 +9,7 @@ public class Segment {
     private final String name;
     private final int[] transitionSequence;
     private final int threadNumber;
+    private final int[] transitionCounter;
 
     /**
      * Constructor del Segmento.
@@ -28,6 +29,10 @@ public class Segment {
         this.name = name;
         this.transitionSequence = transitionSequence;
         this.threadNumber = nThread;
+        this.transitionCounter = new int[transitionSequence.length];
+        for (int i = 0; i < transitionSequence.length; i++) {
+            this.transitionCounter[i] = 0;
+        }
     }
 
     /**
@@ -55,5 +60,13 @@ public class Segment {
      */
     public int getThreadNumber() {
         return threadNumber;
+    }
+
+    public void incrementTransitionCounter(int transitionIndex) {
+        transitionCounter[transitionIndex]++;
+    }
+
+    public int getTransitionCounter(int transitionIndex) {
+        return transitionCounter[transitionIndex];
     }
 }
