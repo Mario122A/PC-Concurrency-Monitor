@@ -1,6 +1,7 @@
 package main.net;
 
 import main.model.EnabledVector;
+import main.tInvariant.SectionCounterFactory;
 import main.tInvariant.SectionCounterInterface;
 import java.util.ArrayList;
 
@@ -44,7 +45,7 @@ public class PetriNet {
      * @return
      */
     public long shoot(int transition) {
-        if(){
+        if(){ //return -1 si se pasa de cantidad de transiciones límite
             return -1;
         }
 
@@ -52,7 +53,29 @@ public class PetriNet {
 
         if (windowStatus == 1) {
             
-            
+            switch(getThreadSegmentString()){
+                case "S1":
+                    for(SectionCounterInterface section : sections){
+                        if(section.contains("S1")){
+                            section.incrementTransitionCounter();
+                            break;
+                        }
+                        else{
+                            SectionCounterInterface newSection = SectionCounterFactory.getSectionCounter(new String [] {"S1"});
+                            newSection.incrementTransitionCounter();
+                            sections.add(newSection);
+                            break;
+                        }
+                    }
+                    break;
+                case "S5":
+                    for(SectionCounterInterface section : sections){
+                        if(section.contains("S5")){
+                            section.incrementCompletedSectionCounter();
+                        }
+                    }
+                    break;
+            }
 
             for (int i = 0; i < actualMarking.length; i++) {
                 actualMarking[i] += incidenceMatrix[i][transition];
@@ -118,6 +141,11 @@ public class PetriNet {
 
     public int getNumTransitions() {
         return numTransitions;
+    }
+
+    private String getThreadSegmentString() {
+        String threadName = Thread.currentThread().getName();
+        return threadName.split("-")[1];
     }
 
 }

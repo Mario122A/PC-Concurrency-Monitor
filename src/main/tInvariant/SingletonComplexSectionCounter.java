@@ -17,7 +17,7 @@ public class SingletonComplexSectionCounter implements SectionCounterInterface {
         return complexSectionCounter;
     }
 
-    public void incrementCompletedSectionCounter() {
+    public void incrementTransitionCounter() {
         counter++;
     }
 
